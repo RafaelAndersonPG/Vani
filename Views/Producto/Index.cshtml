@@ -1,0 +1,40 @@
+﻿@model IEnumerable<VANI.Dto.ProductoDto>
+
+<h2 class="mb-4 mt-2">Productos</h2>
+<a asp-action="Create" class="btn btn-primary mb-3"> Nuevo Producto </a>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Talla</th>
+            <th>Color</th>
+            <th>Precio Venta</th>
+            <th>Stock Mínimo</th>
+            <th>Costo Compra</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Nombre</td>
+                <td>@p.Marca</td>
+                <td>@p.Talla</td>
+                <td>@p.Color</td>
+                <td>S/ @p.PrecioVenta</td>
+                <td>@p.StockMinimo</td>
+                <td>S/ @p.StockActual</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@p.IdProducto" class="btn btn-warning btn-sm"> Editar </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

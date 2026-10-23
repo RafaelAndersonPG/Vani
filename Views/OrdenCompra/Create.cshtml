@@ -1,0 +1,192 @@
+﻿@model VANI.Dto.OrdenCompraCreateDto
+
+@{
+    ViewData["Title"] = "Nueva Orden";
+}
+
+<h2 class="mb-4">Nueva Orden de Compra</h2>
+
+<form asp-action="Create" method="post" id="formOrden">
+
+    <div class="mb-3">
+        <label>Proveedor</label>
+        <select asp-for="IdProveedor" asp-items="ViewBag.Proveedores" class="form-select">
+            <option value="">Seleccione</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Observación</label>
+        <textarea asp-for="Observacion" class="form-control"></textarea>
+    </div>
+
+    <hr />
+
+    <h4>Detalle</h4>
+
+    <table class="table table-bordered" id="detalleTable">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <button type="button" class="btn btn-primary mb-3" onclick="agregarFila()">
+        Agregar Producto
+    </button>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success" id="btnGuardar">
+            Guardar Orden
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    </div>
+
+</form>
+
+@section Scripts {
+    <script>
+        let index = 0;
+
+        function agregarFila() {
+
+            let productos = `
+                @foreach (var item in ViewBag.Productos)
+                {
+                        <text>
+                            <option value="@item.Value">@item.Text</option>
+                        </text>
+                }
+            `;
+
+            let fila = `
+                <tr>
+                    <td>
+                        <select name="Detalles[${index}].IdProducto" class="form-select">
+                            ${productos}
+                        </select>
+                    </td>
+
+                    <td>
+                        <input type="number"
+                               name="Detalles[${index}].Cantidad"
+                               class="form-control cantidad"
+                               step="1"
+                               value="1"
+                               min="1"
+                               onkeydown="return bloquearDecimales(event)"/>
+                    </td>
+
+                    <td>
+                        <input type="number"
+                               step="0.01"
+                               name="Detalles[${index}].PrecioUnitario"
+                               class="form-control precio"
+                               value="0"
+                               min="0.01" />
+                        <div class="invalid-feedback">
+                            El precio debe ser mayor a 0
+                        </div>
+                    </td>
+
+                    <td>
+                        <input type="text" class="form-control subtotal" readonly />
+                    </td>
+
+                    <td>
+                        <button type="button" class="btn btn-danger" onclick="eliminarFila(this)">X</button>
+                    </td>
+                </tr>
+            `;
+
+            $("#detalleTable tbody").append(fila);
+
+            index++;
+            recalcular();
+            validarFormulario();
+        }
+
+        function eliminarFila(btn) {
+            $(btn).closest("tr").remove();
+            recalcular();
+            validarFormulario();
+        }
+
+        $(document).on("input", ".precio, .cantidad", function () {
+
+            let valor = parseFloat($(this).val()) || 0;
+
+            if ($(this).hasClass("precio")) {
+                if (valor <= 0) {
+                    $(this).addClass("is-invalid");
+                } else {
+                    $(this).removeClass("is-invalid");
+                }
+            }
+
+            if ($(this).hasClass("cantidad")) {
+                if (valor <= 0) {
+                    $(this).addClass("is-invalid");
+                } else {
+                    $(this).removeClass("is-invalid");
+                }
+            }
+
+            recalcular();
+            validarFormulario();
+        });
+
+        function recalcular() {
+
+            $("#detalleTable tbody tr").each(function () {
+
+                let cantidad = parseFloat($(this).find(".cantidad").val()) || 0;
+                let precio = parseFloat($(this).find(".precio").val()) || 0;
+
+                if (cantidad <= 0 || precio <= 0) {
+                    $(this).find(".subtotal").val("0.00");
+                    return;
+                }
+
+                let subtotal = cantidad * precio;
+                $(this).find(".subtotal").val(subtotal.toFixed(2));
+            });
+        }
+
+        function bloquearDecimales(e) {
+            if (e.key === "." || e.key === ",") {
+                e.preventDefault();
+                return false;
+            }
+            return true;
+        }
+
+        function validarFormulario() {
+
+            let invalido =
+                $(".precio.is-invalid").length > 0 ||
+                $(".cantidad.is-invalid").length > 0 ||
+                $("#detalleTable tbody tr").length === 0;
+
+            $("#btnGuardar").prop("disabled", invalido);
+        }
+
+        $(document).ready(function () {
+            validarFormulario();
+        });
+
+        $("#formOrden").on("submit", function (e) {
+
+            if ($("#btnGuardar").prop("disabled")) {
+                e.preventDefault();
+                alert("Corrige los errores antes de guardar la orden.");
+            }
+        });
+    </script>
+}

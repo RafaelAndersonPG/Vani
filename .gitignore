@@ -1,0 +1,111 @@
+﻿# =========================
+
+# 🔹 BUILD / COMPILACIÓN
+
+# =========================
+
+bin/
+obj/
+out/
+publish/
+
+# =========================
+
+# 🔹 VISUAL STUDIO
+
+# =========================
+
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS Code (por si usas ambos)
+
+.idea/
+.vscode/
+
+# =========================
+
+# 🔹 ARCHIVOS TEMPORALES
+
+# =========================
+
+*.log
+*.tmp
+*.temp
+
+# =========================
+
+# 🔹 SISTEMA OPERATIVO
+
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+
+# 🔹 CONFIGURACIÓN LOCAL (IMPORTANTE)
+
+# =========================
+
+appsettings.Development.json
+appsettings.Local.json
+
+# =========================
+
+# 🔹 SECRETOS / CREDENCIALES
+
+# =========================
+
+secrets.json
+*.pfx
+*.key
+
+# =========================
+
+# 🔹 ENTITY FRAMEWORK
+
+# =========================
+
+Migrations/
+
+# (Opcional: si quieres versionar migraciones, comenta la línea de arriba)
+
+# =========================
+
+# 🔹 PUBLICACIONES
+
+# =========================
+
+*.publishsettings
+
+# =========================
+
+# 🔹 NUGET
+
+# =========================
+
+*.nupkg
+packages/
+.nuget/
+
+# =========================
+
+# 🔹 CACHE
+
+# =========================
+
+*.cache
+*.dbmdl
+
+# =========================
+
+# 🔹 OTROS
+
+# =========================
+
+node_modules/
+coverage/

@@ -1,0 +1,119 @@
+﻿@model VANI.Dto.OrdenCompraViewDto
+
+@using VANI.Enums
+
+@{
+    ViewData["Title"] = "Detalle Orden";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Orden #@Model.IdOrden</h2>
+        <a asp-action="Index" class="btn btn-secondary"> Volver </a>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Proveedor</label>
+                    <div>@Model.Proveedor</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Fecha</label>
+                    <div>@Model.FechaOrden.ToString("dd/MM/yyyy")</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold">Estado</label>
+                    <div>
+                        @if (Model.IdEstado == (int)EstadoOrdenCompraEnum.Generada)
+                        {
+                            <span class="badge bg-warning text-dark"> Generada </span>
+                        }
+                        else if (Model.IdEstado == (int) EstadoOrdenCompraEnum.Aprobada)
+                        {
+                            <span class="badge bg-primary"> Aprobada </span>
+                        }
+                        else if (Model.IdEstado == (int) EstadoOrdenCompraEnum.Recibida)
+                        {
+                            <span class="badge bg-success"> Recibida </span>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-3">
+                <label class="fw-bold">Observación</label>
+                <div> @Model.Observacion </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-header bg-dark text-white"> Productos </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Talla</th>
+                        <th>Color</th>
+                        <th>Precio</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Detalles)
+                    {
+                        <tr>
+                            <td>@item.Producto</td>
+                            <td>@item.Cantidad</td>
+                            <td>@item.Talla</td>
+                            <td>@item.Color</td>
+                            <td>S/ @item.PrecioUnitario.ToString("N2")</td>
+                            <td>S/ @item.SubTotal.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+
+                <tfoot>
+                    <tr class="table-secondary">
+                        <th colspan="5" class="text-end"> TOTAL </th>
+                        <th> S/ @Model.Total.ToString("N2") </th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-secondary text-white"> Historial de Estados </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Estado</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var h in Model.Historial)
+                    {
+                        <tr>
+                            <td>@Enum.GetName(typeof(EstadoOrdenCompraEnum), h.IdEstado)</td>
+                            <td>@h.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

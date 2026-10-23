@@ -1,0 +1,42 @@
+﻿@model IEnumerable<VANI.Dto.UsuarioDto>
+
+<h2 class="mb-4">
+    Usuarios
+</h2>
+
+<a asp-action="Create"
+   class="btn btn-primary mb-3">
+    Nuevo Usuario
+</a>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Activo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Nombre</td>
+                <td>@u.Email</td>
+                <td>
+                    @(u.IdRol == 1 ? "ADMIN" : "USER")
+                </td>
+                <td>
+                    @(u.Activo ? "Sí" : "No")
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@u.IdUsuario" class="btn btn-warning btn-sm"> Editar </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
